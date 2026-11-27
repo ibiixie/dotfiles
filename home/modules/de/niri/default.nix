@@ -61,4 +61,24 @@
     name = "Screencast: Clear target";
     exec = "niri msg action clear-dynamic-cast-target";
   };
+
+  xdg.desktopEntries.color-picker =
+    let
+      colorPicker = pkgs.writeShellApplication {
+        name = "color-picker";
+        runtimeInputs = [
+          pkgs.gnugrep
+          pkgs.wl-clipboard
+        ];
+        text = ''
+          color=$(still -c "niri msg pick-color | grep -oE '#[0-9a-fA-F]{6}'" || true)
+          [ -n "$color" ] && printf '%s' "$color" | wl-copy
+        '';
+      };
+    in
+    {
+      name = "Color Picker";
+      exec = "${colorPicker}/bin/color-picker";
+      terminal = false;
+    };
 }
