@@ -11,7 +11,7 @@
 
   environment.systemPackages = [
     pkgs.mangohud
-    pkgs.osu-lazer # Should probably move this to another module
+    pkgs.osu-lazer-bin # Should probably move this to another module
   ];
 
   hardware.xone.enable = true;
