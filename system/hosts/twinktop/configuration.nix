@@ -85,6 +85,29 @@ in
   hardware.enableAllFirmware = true;
   # hardware.enableAllHardware = true;
 
+  # To make Keychron Launcher work with my keyboard
+  # TODO: move to a separate module?
+
+  services.udev.packages = [
+    (pkgs.writeTextFile {
+      name = "keychron-udev-rules";
+      destination = "/lib/udev/rules.d/50-keychron.rules";
+      text = ''
+        # Keyboard and Keychron Link (use your own product IDs)
+        KERNEL=="hidraw*", SUBSYSTEM=="hidraw", ATTRS{idVendor}=="3434", ATTRS{idProduct}=="0c11", TAG+="uaccess"
+
+        # DFU mode, for firmware upgrades
+        SUBSYSTEM=="usb", ATTR{idVendor}=="0483", ATTR{idProduct}=="df11", TAG+="uaccess"
+        SUBSYSTEM=="usb", ATTR{idVendor}=="2e3c", ATTR{idProduct}=="df11", TAG+="uaccess"
+      '';
+    })
+  ];
+
+  environment.systemPackages = with pkgs; [
+    dfu-util
+    usbutils
+  ];
+
   networking.hostName = "twinktop";
   networking.firewall.allowedTCPPorts = [
     21622
