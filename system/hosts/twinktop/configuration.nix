@@ -112,11 +112,19 @@ in
   networking.firewall.allowedTCPPorts = [
     21622
     26900
+
+    # Jellyfin
+    8096
+    8920
   ];
   networking.firewall.allowedUDPPorts = [
     26900
     26901
     26902
+
+    # Jellyfin
+    7359
+    1900
   ];
 
   # Quad9 DoH
