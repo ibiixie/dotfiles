@@ -243,6 +243,7 @@ in
       "docker"
       "gamemode"
       "audio"
+      "kvm"
     ];
 
     hashedPasswordFile = config.sops.secrets."users/biixie/password".path;

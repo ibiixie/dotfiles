@@ -159,6 +159,12 @@ workspace "gaming" {
     }
 }
 
+// Force the Android emulator window to be floating
+window-rule {
+    match app-id="^Emulator$"
+    open-floating true
+}
+
 window-rule {
     match app-id=r#"^steam$"# title=r#"^Steam$"#
     default-column-width { proportion 0.85; }
